@@ -19,6 +19,7 @@ doctest = false
 [dependencies]
 prexager-core.workspace = true
 cooler-rs.workspace = true
+hdf5-metno.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
