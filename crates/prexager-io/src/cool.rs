@@ -7,6 +7,26 @@
 //! All functions here are cold path: they are run at startup or on data load.
 //! Idiomatic allocations (`String`, `Vec`) are permitted where they improve clarity.
 //! Strict capacity validation enforces the 8 GiB whole-process memory budget.
+//!
+//! # cooler-rs 0.2.0 API constraints
+//!
+//! These facts were established by compilation and source inspection of `cooler-rs 0.2.0`
+//! and MUST govern all code in this module.
+//!
+//! ## Available read APIs
+//! - `Cooler::open(path)` - open a single-resolution `.cool` file.
+//! - `cooler.chroms()` - chromosome table (`Vec<Chrom>`).
+//! - `cooler.bins()` - bin table.
+//! - `cooler.n_pixels()` - total pixel count (O(1) metadata).
+//! - `cooler.pixels()` - read ALL pixels (unbounded; avoid for large files).
+//! - `cooler.pixels_range(start, end)` - pixels in row range `[start, end)`.
+//! - `cooler.pixels_for_bins(first, last)` - pixels whose `bin1_id` is in `[first, last)`;
+//!   uses `/indexes/bin1_offset` to slice. Bounds `bin1` only.
+//!
+//! ## Root attributes
+//! `bin-size()` / `storage_mode` are HDF5 root attributes. cooler-rs 0.2.0 does not
+//! surface them, so they MUST be read directly via `hdf5_metno::File::open(path)`
+//! followed by `.attr("bin-size")` / `.attr("storage-mode")`.
 
 use hdf5_metno::File as Hdf5File;
 use hdf5_metno::types::VarLenUnicode;
