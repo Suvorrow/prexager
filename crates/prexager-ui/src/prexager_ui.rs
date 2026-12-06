@@ -5,7 +5,7 @@ pub mod components;
 pub mod routes;
 pub mod state;
 
-const COMPILED_CSS: &str = include_str!("../assets/compiled_styles.css");
+const COMPILED_CSS: &str = include_str!(concat!(env!("OUT_DIR"), "/compiled_styles.css"));
 
 pub fn get_compiled_css() -> &'static str {
     COMPILED_CSS

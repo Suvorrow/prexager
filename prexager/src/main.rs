@@ -1,9 +1,9 @@
 // SPDX-FileCopyrightText: 2025 Mikhail Suvorau (Suvorrow) <suvoraum@gmail.com>
 // SPDX-License-Identifier: GPL-3.0-only
 
-mod prexager_app;
+mod prexager;
 
-use crate::prexager_app::App;
+use crate::prexager::App;
 use anyhow::{Context, Result};
 use dioxus::LaunchBuilder;
 use dioxus::desktop::{Config, LogicalSize, WindowBuilder};

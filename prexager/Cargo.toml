@@ -1,5 +1,5 @@
 [package]
-name = "prexager-app"
+name = "prexager"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -20,6 +20,10 @@ exclude = [
 
 [lints]
 workspace = true
+
+[lib]
+name = "prexager"
+path = "src/prexager.rs"
 
 [[bin]]
 name = "prexager"

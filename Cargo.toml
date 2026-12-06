@@ -1,16 +1,15 @@
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
-    "crates/prexager",
-    "crates/prexager-app",
     "crates/prexager-core",
     "crates/prexager-io",
     "crates/prexager-file-picker",
     "crates/prexager-ui",
+    "prexager",
 ]
-default-members = ["crates/prexager-app"]
+default-members = ["prexager",]
 
 [workspace.package]
 version = "0.1.0"
@@ -22,7 +21,7 @@ repository = "https://github.com/Suvorrow/prexager"
 
 [workspace.dependencies]
 #================ Workspace member crates ================
-prexager-app = { version = "0.1.0", path = "crates/prexager-app" }
+prexager = { version = "0.1.0", path = "/prexager" }
 prexager-core = { version = "0.1.0", path = "crates/prexager-core" }
 prexager-io = { version = "0.1.0", path = "crates/prexager-io" }
 prexager-file-picker = { version = "0.1.0", path = "crates/prexager-file-picker" }

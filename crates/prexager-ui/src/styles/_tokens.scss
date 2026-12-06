@@ -1,0 +1,49 @@
+// ---- Theme Variables (Root Custom Properties) ----
+:root {
+    // Colors
+    --color-bg-app: #3e3e3e;
+    --color-bg-nav: #3a4c4d;
+    --color-bg-nav-active: #224252;
+    --color-bg-nav-hover: #2a2c3e;
+    --color-bg-content: #1c1c1c;
+    --color-bg-views: #364448;
+    --color-bg-controls: transparent;
+    --color-bg-controls-hover: rgba(252, 254, 255, 0.1);
+    --color-bg-controls-minimize-hover: #6a5a5a;
+    --color-bg-controls-maximize-hover: #6a5a5a;
+    --color-bg-controls-close-hover: #bb5533;
+    --color-border-component: rgba(244, 248, 252, 0.1);
+    --color-box-shadow: rgba(3, 9, 9, 0.3);
+    --color-text-nav: #bcbcbc;
+    --color-text-nav-active: #ffffff;
+    --color-text-nav-hover: #ffffff;
+    --color-text-view-default: #bbbbbd;
+    --color-text-view-heading: #ffffff;
+    --color-text-view-muted: #797999;
+    --color-text-controls: #bcbcbc;
+    --color-text-controls-close-hover: #ffffff;
+
+    // Sizes / Dimensions
+    --size-nav-height: 32px;
+    --size-nav-btn-height: calc(var(--size-nav-height) * 0.92);    // 92% of nav bar height
+    --size-nav-btn-padding-h: 12px;
+    --size-nav-btn-min-width: 48px;
+    --size-controls-width: 36px;
+    --size-controls-height: var(--size-nav-height);    // Match nav height
+    --size-gap-nav-btn: 0;
+
+    // Typography
+    --font-size-nav-btn: 13px;
+    --font-size-view-default: 14px;
+    --font-size-view-heading: 20px;
+    --font-size-others: 12px;
+    --font-weight-controls: bold;
+
+    // Borders / Radius
+    --radius-controls: 2px;
+    --radius-component: 4px;
+
+    // Effects / Transitions
+    --transition-controls-bg: 0.3s;
+    --transition-maximize-transform: 0.3s;
+}

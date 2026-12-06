@@ -1,0 +1,160 @@
+html,
+body {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;    // Prevents double scrollbars if content overflows
+    overscroll-behavior: none;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, Sans-serif;
+}
+
+// ---- App Container ----
+.app-container {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-app);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;    // Contain overflow within the app
+}
+
+// ---- Top Navigation Bar ----
+.top-nav-bar {
+    height: var(--size-nav-height);
+    position: relative;    // Establish positioning context for window controls
+    background-color: var(--color-bg-nav);
+    display: flex;
+    flex-direction: row;
+    align-items: center;    // ??? ??? ???
+    justify-content: space-between;    // flex-start
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+    margin: 0;
+    padding: 0;
+    overflow: visible;    // Allow window controls (positioned absolutely) to be visible
+}
+
+// Spacer within the navigation bar
+.nav-spacer {
+    flex: 8;
+}
+
+// Container for navigation buttons
+.button-container {
+    flex: 11;
+    min-width: 40%;
+    height: 92%;
+    display: flex;
+    flex-direction: row;
+    min-width: 480px;
+    margin-right: calc(var(--size-controls-width) * 3);
+    margin-left: 36px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+}
+
+// Navigation buttons
+.button-container button {
+    flex: 0 1 auto;
+    height: var(--size-nav-btn-height);
+    padding: var(--size-gap-nav-btn) var(--size-nav-btn-padding-h);
+    min-width: var(--size-nav-btn-min-width);
+    border: none;
+    background: transparent;
+    color: var(--color-text-nav);
+    font-size: var(--font-size-nav-btn);
+    cursor: pointer;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    outline: none;
+    border-radius: var(--radius-controls);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button-container button:hover {
+    background-color: var(--color-bg-nav-hover);
+    color: var(--color-text-nav-hover);
+}
+
+.button-container button.active {
+    background-color: var(--color-bg-nav-active);
+    color: var(--color-text-nav-active);
+}
+
+// ---- Main Content Area ----
+.content-area {
+    flex: 1;    // Take remaining space after the top-nav-bar
+    overflow: hidden;
+    background-color: var(--color-bg-content);
+    margin: 0;
+    padding: 0;
+}
+
+// ----Window Controls Container ----
+.window-controls {
+    display: flex;
+    flex-direction: row;
+    height: var(--size-controls-height);
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 1000;    // Ensure controls are above other content
+    align-items: stretch;
+    gap: 1px;    // ??? ??? ???
+}
+
+// Window control buttons
+.window-btn {
+    width: var(--size-controls-width);
+    height: var(--size-controls-height);
+    border: none;
+    background: var(--color-bg-controls);
+    color: var(--color-text-controls);
+    font-size: var(--font-size-nav-btn);
+    font-weight: var(--font-weight-controls);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border-radius: var(--radius-controls);
+    cursor: pointer;
+    flex: 0 0 auto;    // Don't grow or shrink, fixed size
+    box-sizing: border-box;
+    transition: background-color var(--transition-controls-bg);
+    line-height: 1;
+    user-select: none;
+}
+
+.window-btn:hover {
+    background-color: var(--color-bg-controls-hover);
+}
+
+// Specific hover styles for each control button
+.minimize-btn:hover {
+    background-color: var(--color-bg-controls-minimize-hover) !important;
+}
+
+.maximize-btn:hover {
+    background-color: var(--color-bg-controls-maximize-hover) !important;
+}
+
+.close-btn:hover {
+    background-color: var(--color-bg-controls-close-hover) !important;
+    color: var(--color-text-controls-close-hover) !important;
+}
+
+// Maximize button rotation
+.maximize-btn.maximized {
+    transform: rotate(180deg);
+    transition: transform var(--transition-maximize-transform);
+}
