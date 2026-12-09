@@ -13,7 +13,7 @@ default-members = ["prexager",]
 
 [workspace.package]
 version = "0.1.0"
-rust-version = "1.85"
+rust-version = "1.95"
 edition = "2024"
 license = "GPL-3.0-only"
 authors = ["Mikhail Suvorau (Suvorrow) <suvoraum@gmail.com>"]
